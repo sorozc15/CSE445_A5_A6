@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="4d4c4c82-757d-4a2a-975c-b94ac7c5fff0" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page1/TaskCategorizer.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="TaskCategorizer1.wsdl" MetadataType="Wsdl" ID="439af8f0-b00a-4e4a-8058-581aa63dbbf6" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page1/TaskCategorizer.svc?wsdl" />
+    <MetadataFile FileName="TaskCategorizer3.xsd" MetadataType="Schema" ID="8c6f5ea2-9de4-4f23-8ba6-a5b39bba8dfd" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page1/TaskCategorizer.svc?xsd=xsd2" />
+    <MetadataFile FileName="TaskCategorizer31.xsd" MetadataType="Schema" ID="1dab2f0e-95d6-4c23-9c7e-75553ef2f23d" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page1/TaskCategorizer.svc?xsd=xsd1" />
+    <MetadataFile FileName="TaskCategorizer32.xsd" MetadataType="Schema" ID="dd2ab08d-251a-4783-924e-febb4eee4410" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page1/TaskCategorizer.svc?xsd=xsd0" />
+    <MetadataFile FileName="TaskCategorizer1.disco" MetadataType="Disco" ID="e4010098-77ca-4dc3-a126-7851e422a4f7" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page1/TaskCategorizer.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

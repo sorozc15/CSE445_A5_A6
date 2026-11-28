@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Tasks>
+  <Task id="1">
+    <Owner>TA</Owner>
+    <Title>Finish CSE 445 assignment 6</Title>
+    <DueDate>2026-12-04</DueDate>
+  </Task>
+  <Task id="2">
+    <Owner>TA</Owner>
+    <Title>Pay electricity bill</Title>
+    <DueDate>2026-12-01</DueDate>
+  </Task>
+  <Task id="3">
+    <Owner>TA</Owner>
+    <Title>Dentist appointment</Title>
+    <DueDate>2026-12-10</DueDate>
+  </Task>
+</Tasks>
