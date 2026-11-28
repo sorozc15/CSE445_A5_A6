@@ -59,6 +59,8 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
@@ -126,6 +128,43 @@
     <Content Include="Staff.aspx" />
     <Content Include="Users.xml" />
     <Content Include="Default.aspx" />
+    <Content Include="PriorityService.asmx" />
+    <Content Include="App_Data\ErrorLog.xml" />
+    <Content Include="App_Data\Tasks.xml" />
+    <None Include="Connected Services\TaskScheduler\Service.disco" />
+    <None Include="Connected Services\TaskScheduler\configuration91.svcinfo" />
+    <None Include="Connected Services\TaskScheduler\configuration.svcinfo" />
+    <None Include="Connected Services\TaskScheduler\Service.wsdl" />
+    <None Include="Connected Services\TaskScheduler\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\TaskCategorizerService\TaskCategorizer1.disco" />
+    <None Include="Connected Services\TaskCategorizerService\configuration91.svcinfo" />
+    <None Include="Connected Services\TaskCategorizerService\configuration.svcinfo" />
+    <None Include="Connected Services\TaskCategorizerService\TaskCategorizer1.wsdl" />
+    <None Include="Connected Services\TaskCategorizerService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\TaskScheduler\Service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\TaskScheduler\Service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\TaskScheduler\Service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\TaskCategorizerService\TaskCategorizer3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\TaskCategorizerService\TaskCategorizer31.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\TaskCategorizerService\TaskCategorizer32.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\bootstrap.bundle.js" />
@@ -239,6 +278,22 @@
       <DependentUpon>Staff.aspx</DependentUpon>
     </Compile>
     <Compile Include="UserStore.cs" />
+    <Compile Include="ErrorLogger.cs" />
+    <Compile Include="RememberedProfile.cs" />
+    <Compile Include="PriorityService.asmx.cs">
+      <DependentUpon>PriorityService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Connected Services\TaskCategorizerService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\TaskScheduler\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="ViewSwitcher.ascx.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -248,7 +303,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -260,6 +314,13 @@
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\TaskCategorizerService\" />
+    <WCFMetadataStorage Include="Connected Services\TaskScheduler\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
