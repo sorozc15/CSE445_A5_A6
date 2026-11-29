@@ -51,6 +51,15 @@ namespace Assignment_6
         protected global::System.Web.UI.WebControls.TextBox txtPassword;
 
         /// <summary>
+        /// chkRemember control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkRemember;
+
+        /// <summary>
         /// CaptchaLogin control.
         /// </summary>
         /// <remarks>

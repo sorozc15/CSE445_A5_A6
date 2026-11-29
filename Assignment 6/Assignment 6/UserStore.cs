@@ -151,6 +151,47 @@ namespace Assignment_6
             }
         }
 
+        //Gets all the roles of a user (empty if the user does not exist)
+        public static string[] GetRoles(string username)
+        {
+            lock (fileLock)
+            {
+                XDocument doc = LoadXml();
+                XElement user = doc.Root.Elements("User")
+                    .FirstOrDefault(u => string.Equals((string)u.Element("Username"), username, StringComparison.OrdinalIgnoreCase));
+                if (user == null || user.Element("Roles") == null)
+                {
+                    return new string[0];
+                }
+                return user.Element("Roles").Elements("Role").Select(r => r.Value).ToArray();
+            }
+        }
+
+        //Changes a user's password if the current password is correct
+        public static bool ChangePassword(string username, string currentPassword, string newPassword)
+        {
+            lock (fileLock)
+            {
+                XDocument doc = LoadXml();
+                XElement user = doc.Root.Elements("User")
+                    .FirstOrDefault(u => string.Equals((string)u.Element("Username"), username, StringComparison.OrdinalIgnoreCase));
+                if (user == null)
+                {
+                    return false;
+                }
+
+                string storedHash = (string)user.Element("PasswordHash");
+                if (string.IsNullOrWhiteSpace(storedHash) || !SecurityLib.Crypto.Matches(currentPassword, storedHash))
+                {
+                    return false;
+                }
+
+                user.SetElementValue("PasswordHash", SecurityLib.Crypto.Encrypt(newPassword));
+                SaveXml(doc);
+                return true;
+            }
+        }
+
         //Registers a new user with a username and password
         public static bool RegisterUser(string username, string password)
         {

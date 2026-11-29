@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Xml;
-using System.Xml.Linq;
 using SecurityLib;
 using TaskNotes.PartC;
 
@@ -108,7 +106,7 @@ namespace Assignment_6
             //Task Priority Calculator (Farzad)
             try
             {
-                string[] priority = CallPriorityService(importance, daysUntilDue, hours);
+                string[] priority = PriorityClient.Calculate(Request, importance, daysUntilDue, hours);
                 result.Append("Priority: " + HttpUtility.HtmlEncode(priority[0] + " / 100, " + priority[1]) + "<br />");
             }
             catch (Exception ex)
@@ -182,7 +180,8 @@ namespace Assignment_6
             ShowXmlStatus();
         }
 
-        //Shows the tasks in Tasks.xml that Global.asax loaded into Application state
+        //Shows the TA's sample tasks in Tasks.xml that Global.asax loaded into Application state
+        //(members' own tasks are private, so only the total is shown for them)
         protected void btnShowTasks_Click(object sender, EventArgs e)
         {
             XmlDocument doc = Application["Tasks.xml"] as XmlDocument;
@@ -192,8 +191,8 @@ namespace Assignment_6
                 return;
             }
 
-            lblXmlContent.Text = "Tasks.xml:";
-            foreach (XmlNode task in doc.SelectNodes("/Tasks/Task"))
+            lblXmlContent.Text = "Tasks.xml holds " + doc.SelectNodes("/Tasks/Task").Count + " task(s). Sample tasks:";
+            foreach (XmlNode task in doc.SelectNodes("/Tasks/Task[Owner='TA']"))
             {
                 string title = task.SelectSingleNode("Title")?.InnerText ?? "";
                 string due = task.SelectSingleNode("DueDate")?.InnerText ?? "";
@@ -219,7 +218,7 @@ namespace Assignment_6
             }
         }
 
-        //Categorizes every task title in Tasks.xml (loaded by Global.asax) in one service call
+        //Categorizes the sample task titles in Tasks.xml (loaded by Global.asax) in one service call
         protected void btnCategorizeAll_Click(object sender, EventArgs e)
         {
             XmlDocument doc = Application["Tasks.xml"] as XmlDocument;
@@ -229,7 +228,7 @@ namespace Assignment_6
                 return;
             }
 
-            string[] titles = doc.SelectNodes("/Tasks/Task/Title")
+            string[] titles = doc.SelectNodes("/Tasks/Task[Owner='TA']/Title")
                                  .Cast<XmlNode>()
                                  .Select(n => n.InnerText)
                                  .ToArray();
@@ -239,7 +238,7 @@ namespace Assignment_6
             try
             {
                 string[] categories = client.CategorizeTasks(titles);
-                lblCategory.Text = "Tasks from Tasks.xml:";
+                lblCategory.Text = "Sample tasks from Tasks.xml:";
                 for (int i = 0; i < titles.Length && i < categories.Length; i++)
                 {
                     lblCategory.Text += "<br />" + HttpUtility.HtmlEncode(titles[i]) + " &rarr; " + HttpUtility.HtmlEncode(categories[i]);
@@ -362,7 +361,7 @@ namespace Assignment_6
             }
         }
 
-        //TryIt - Farzad
+        //TryIt - Farzad Naseri
 
         //Saves the username in session and, if checked, in the 30-day cookie
         protected void btnSaveProfile_Click(object sender, EventArgs e)
@@ -410,38 +409,12 @@ namespace Assignment_6
 
             try
             {
-                string[] result = CallPriorityService(importance, days, hours);
+                string[] result = PriorityClient.Calculate(Request, importance, days, hours);
                 lblPriority.Text = HttpUtility.HtmlEncode(result[0] + " / 100 - " + result[1] + ". " + result[2]);
             }
             catch (Exception ex)
             {
                 lblPriority.Text = "Service call failed: " + HttpUtility.HtmlEncode(ex.Message);
-            }
-        }
-
-        //Calls PriorityService.asmx over HTTP POST and returns the score, level and explanation
-        private string[] CallPriorityService(int importance, int daysUntilDue, int estimatedHours)
-        {
-            //Builds the address from the current page so it works on localhost and on WebStrar
-            Uri endpoint = new Uri(Request.Url, ResolveUrl("~/PriorityService.asmx/CalculatePriority"));
-            byte[] body = Encoding.UTF8.GetBytes("importance=" + importance + "&daysUntilDue=" + daysUntilDue + "&estimatedHours=" + estimatedHours);
-
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(endpoint);
-            request.Method = "POST";
-            request.ContentType = "application/x-www-form-urlencoded";
-            request.ContentLength = body.Length;
-            request.Timeout = 10000;
-            using (var stream = request.GetRequestStream())
-            {
-                stream.Write(body, 0, body.Length);
-            }
-
-            using (var response = request.GetResponse())
-            using (var stream = response.GetResponseStream())
-            {
-                XDocument doc = XDocument.Load(stream);
-                Func<string, string> value = name => doc.Root.Elements().First(x => x.Name.LocalName == name).Value;
-                return new[] { value("Score"), value("Level"), value("Explanation") };
             }
         }
     }

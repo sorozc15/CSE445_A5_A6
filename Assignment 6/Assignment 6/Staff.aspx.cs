@@ -42,7 +42,7 @@ namespace Assignment_6
 
         private string[] ParseRoles(string roles)
         {
-            string[] allowedRoles = { "Administrator", "Staff", "Users" };
+            string[] allowedRoles = { "Administrator", "Staff", "User" };
             string[] result = roles.Split(',')
                 .Select(r => r.Trim())
                 .Where(r => !string.IsNullOrWhiteSpace(r))
