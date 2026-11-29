@@ -72,15 +72,15 @@
                 <tr>
                     <td>Steven Orozco</td>
                     <td>ASPX Page (Login / Sign up)</td>
-                    <td>Forms Security login with captcha. New users self-enroll with the Register button and get the User role.</td>
-                    <td>Login.aspx; FormsAuthentication.SetAuthCookie; UserStore.ValidateUser, UserStore.RegisterUser</td>
+                    <td>Forms Security login with captcha. New users self-enroll with the Register button and get the User role. Pages that need a login redirect here automatically and return after login.</td>
+                    <td>Login.aspx; FormsAuthentication; UserStore.ValidateUser, UserStore.RegisterUser; RememberedProfile.OnAuthenticatedLogin</td>
                     <td><a runat="server" href="~/Login.aspx">~/Login.aspx</a></td>
                 </tr>
                 <tr>
-                    <td>[Member page provider]</td>
+                    <td>Farzad Naseri</td>
                     <td>ASPX Page (Member)</td>
-                    <td>Page for self-enrolled users. Requires login (Forms authorization).</td>
-                    <td>Member.aspx</td>
+                    <td>Page for self-enrolled users: add tasks (category, priority and repeat dates come from the three services), complete or delete them, and change password. Only the User, Staff and Administrator roles can open it.</td>
+                    <td>Member.aspx; TaskStore.GetTasks, AddTask, MarkDone, UpdateDueDate, DeleteTask; UserStore.ChangePassword</td>
                     <td><a runat="server" href="~/Member.aspx">~/Member.aspx</a></td>
                 </tr>
                 <tr>
@@ -96,6 +96,13 @@
                     <td>User accounts (username, encrypted password, roles) are read from and written to Users.xml.</td>
                     <td>UserStore.cs (LINQ to XML)</td>
                     <td>~/Users.xml</td>
+                </tr>
+                <tr>
+                    <td>Farzad Naseri</td>
+                    <td>XML Data Store</td>
+                    <td>Each member's tasks (title, due date, category, priority, repeat, done) are read from and written to Tasks.xml.</td>
+                    <td>TaskStore.cs (LINQ to XML)</td>
+                    <td>~/App_Data/Tasks.xml</td>
                 </tr>
                 <tr>
                     <td>Brian Kimari Mwangi</td>
@@ -140,21 +147,21 @@
                     <td><a href="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website49/Page10/Service.svc">Deployment server</a> - <a href="#tryScheduler">TryIt</a></td>
                 </tr>
                 <tr>
-                    <td>Farzad</td>
+                    <td>Farzad Naseri</td>
                     <td>Cookie / Session</td>
-                    <td>Remembers a username in a 30-day cookie and keeps a profile in session state. A remembered username never grants access.</td>
+                    <td>Remembers a username in a 30-day cookie and keeps a profile in session state. Used by the "Remember my username" box on the Login page. A remembered username never grants access.</td>
                     <td>RememberedProfile.Save, Read, Clear, OnAuthenticatedLogin, SignOut</td>
                     <td>~/RememberedProfile.cs - <a href="#tryCookie">TryIt</a></td>
                 </tr>
                 <tr>
-                    <td>Farzad</td>
+                    <td>Farzad Naseri</td>
                     <td>Global.asax</td>
                     <td>Error handler: logs unhandled errors (UTC time, page, error type, reference ID) to an XML file and shows a friendly error page.</td>
                     <td>Global.asax: Application_Error; ErrorLogger.Log</td>
                     <td>~/App_Data/ErrorLog.xml - <a href="#tryError">TryIt</a></td>
                 </tr>
                 <tr>
-                    <td>Farzad</td>
+                    <td>Farzad Naseri</td>
                     <td>ASMX Service</td>
                     <td>Task Priority Calculator: scores a task from 0 to 100 (Low, Medium, High, Critical) using importance, days until due and estimated hours.</td>
                     <td>CalculatePriority(int importance, int daysUntilDue, int estimatedHours)</td>
@@ -179,7 +186,7 @@
         <h2>XML File Loader - Global.asax</h2>
         <asp:Label ID="lblXmlStatus" runat="server" /><br />
         <asp:Button ID="btnReloadXml" runat="server" Text="Reload XML files" OnClick="btnReloadXml_Click" />
-        <asp:Button ID="btnShowTasks" runat="server" Text="Show Tasks.xml" OnClick="btnShowTasks_Click" /><br />
+        <asp:Button ID="btnShowTasks" runat="server" Text="Show sample tasks in Tasks.xml" OnClick="btnShowTasks_Click" /><br />
         <asp:Label ID="lblXmlContent" runat="server" />
     </div>
     <div id="tryCategorizer">
@@ -187,7 +194,7 @@
         Task description:<br />
         <asp:TextBox ID="txtTask" runat="server" Width="400" />
         <asp:Button ID="btnCategorize" runat="server" Text="Categorize Task" OnClick="btnCategorize_Click" /><br />
-        <asp:Button ID="btnCategorizeAll" runat="server" Text="Categorize all tasks in Tasks.xml" OnClick="btnCategorizeAll_Click" />
+        <asp:Button ID="btnCategorizeAll" runat="server" Text="Categorize sample tasks in Tasks.xml" OnClick="btnCategorizeAll_Click" />
         <asp:Button ID="btnCategories" runat="server" Text="List Categories" OnClick="btnCategories_Click" /><br />
         <asp:Label ID="lblCategory" runat="server" />
     </div>
@@ -217,7 +224,7 @@
         <asp:Label ID="lblScheduledDates" runat="server" />
     </div>
 
-    <h1>TryIt - Farzad</h1>
+    <h1>TryIt - Farzad Naseri</h1>
     <div id="tryCookie">
         <h2>Remember Username - Cookie / Session</h2>
         Username:<br />

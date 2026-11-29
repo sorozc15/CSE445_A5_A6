@@ -12,6 +12,9 @@
         <asp:Label ID="lblPassword" runat="server" Text="Password:" />
         <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" />
     </div>
+    <div>
+        <asp:CheckBox ID="chkRemember" runat="server" Text=" Remember my username" />
+    </div>
     <br />
     <div>
         <uc:Captcha ID="CaptchaLogin" runat="server" />

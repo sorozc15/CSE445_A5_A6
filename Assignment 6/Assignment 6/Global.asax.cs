@@ -8,6 +8,7 @@ using System.Web.Optimization;
 using System.Web.Routing;
 using System.Web.Security;
 using System.Web.SessionState;
+using System.Security.Principal;
 using System.Xml;
 using TaskNotes.PartC;
 
@@ -46,6 +47,26 @@ namespace Assignment_6
             Application.Lock();
             Application["ActiveSessions"] = (int)Application["ActiveSessions"] - 1;
             Application.UnLock();
+        }
+
+        //Gives the logged in user their roles from Users.xml so Web.config can allow or deny pages by role
+        protected void Application_PostAuthenticateRequest(object sender, EventArgs e)
+        {
+            if (User != null && User.Identity.IsAuthenticated && User.Identity is FormsIdentity)
+            {
+                Context.User = new GenericPrincipal(User.Identity, UserStore.GetRoles(User.Identity.Name));
+            }
+        }
+
+        //Keeps the session username in step with the login cookie (the session can expire before the login does)
+        protected void Application_PostAcquireRequestState(object sender, EventArgs e)
+        {
+            if (Context.Session == null || User == null || !User.Identity.IsAuthenticated) return;
+            if (Session["Username"] == null)
+            {
+                Session["Username"] = User.Identity.Name;
+                Session["IsLoggedIn"] = true;
+            }
         }
 
         // ------------------------------------------------------------------

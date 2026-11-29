@@ -1,18 +1,39 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Tasks>
   <Task id="1">
     <Owner>TA</Owner>
     <Title>Finish CSE 445 assignment 6</Title>
     <DueDate>2026-12-04</DueDate>
+    <Category>School</Category>
+    <Importance>4</Importance>
+    <Hours>8</Hours>
+    <Priority>62</Priority>
+    <Level>High</Level>
+    <Repeat>none</Repeat>
+    <Done>false</Done>
   </Task>
   <Task id="2">
     <Owner>TA</Owner>
     <Title>Pay electricity bill</Title>
     <DueDate>2026-12-01</DueDate>
+    <Category>Finance</Category>
+    <Importance>4</Importance>
+    <Hours>1</Hours>
+    <Priority>62</Priority>
+    <Level>High</Level>
+    <Repeat>monthly</Repeat>
+    <Done>false</Done>
   </Task>
   <Task id="3">
     <Owner>TA</Owner>
     <Title>Dentist appointment</Title>
     <DueDate>2026-12-10</DueDate>
+    <Category>Health</Category>
+    <Importance>3</Importance>
+    <Hours>1</Hours>
+    <Priority>34</Priority>
+    <Level>Medium</Level>
+    <Repeat>none</Repeat>
+    <Done>false</Done>
   </Task>
 </Tasks>
